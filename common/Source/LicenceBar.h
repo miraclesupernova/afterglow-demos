@@ -1,0 +1,40 @@
+/// @file LicenceBar.h
+/// The strip across the top of every demo: its name, the SDK's headline for the licence, the
+/// demo's hint (LicenceHints.h), and the buttons that fit: the licence screen, the buy link,
+/// the customer portal. It listens to the LicenseController, on the message thread.
+#pragma once
+
+#include "LicenceHints.h"
+
+namespace demos {
+
+/// A ChangeListener on the controller that keeps the headline current.
+class LicenceBar final : public juce::Component, private juce::ChangeListener, private juce::Timer {
+  public:
+    LicenceBar(afterglow::juce_adapter::LicenseController& license, Model model,
+               juce::String tagline);
+    ~LicenceBar() override;
+
+    /// Called when the customer asks for the licence screen, or to go back.
+    std::function<void()> onLicenceClicked;
+    /// Whether the licence screen is showing: the button's label follows it.
+    void setLicenceShowing(bool showing);
+
+    void paint(juce::Graphics& g) override;
+    void resized() override;
+
+  private:
+    void changeListenerCallback(juce::ChangeBroadcaster*) override { refresh(); }
+    void timerCallback() override { refresh(); } // "Trial: 9 days left" moves on its own
+    void refresh();
+
+    afterglow::juce_adapter::LicenseController& license_;
+    Model model_;
+    juce::String tagline_;
+    juce::Label headline_, hint_;
+    juce::TextButton licence_{"Licence"}, buy_{"Buy"}, renew_{"Renew"};
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(LicenceBar)
+};
+
+} // namespace demos

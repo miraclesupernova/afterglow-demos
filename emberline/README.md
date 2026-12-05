@@ -1,0 +1,14 @@
+# Emberline
+
+A soft saturator. Drive pushes the signal into a tanh curve at twice the sample rate; warmth adds an asymmetric bias for even harmonics, and a DC blocker takes out the offset it leaves; then tone, mix and output. The oversampler's filters are linear-phase, the dry signal is delayed to match, and the delay is reported to the host.
+
+**How it's sold:** Node-locked and perpetual, on up to two computers, with a 14-day trial. Offline licence files are allowed.
+
+The licensing is `../common`'s; this folder holds the effect (`EmberlineDsp`) and its parameters (`EmberlineProcessor`).
+`EmberlineCurve.h` is the transfer curve. Both are tested in `../common/tests`.
+
+Build it with the others (see the README at the top), or alone:
+
+```sh
+cmake --build --preset dev --target Emberline_All Emberline_CLAP
+```
