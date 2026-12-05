@@ -17,7 +17,7 @@ Each builds as VST3, AU (macOS), CLAP and a standalone app, on macOS, Windows an
 
 There are two ways to use this repository:
 
-- **[Try the plugins](#try-the-plugins)** as a buyer would: install them, start a trial, buy with a test card,
+- **[Try the plugins](#try-the-plugins)** as a buyer would: install them, start a trial, buy in test mode,
   activate and manage your licences. You need no Afterglow account.
 - **[Build them for your own account](#build-them-for-your-own-account)** as a seller would: point the plugins at
   your own Afterglow account and watch licences, activations, borrowed seats and trials arrive in your dashboard.
@@ -45,11 +45,21 @@ or borrow a seat, or work offline with a licence file.
 On the licence screen, choose **Start trial**. The strip counts down the 14 days. There is one trial per computer:
 starting again resumes it, and after it ends the strip offers the buy link.
 
-### 3. Buy with a test card
+### 3. Buy in test mode
 
-**Buy** opens the demo shop's checkout. Pay with the payment provider's test card (for Stripe,
-`4242 4242 4242 4242`, any future date, any CVC). Nothing is charged. The serial arrives by email and in the customer
-portal; enter it on the licence screen to activate.
+**Buy** opens the demo shop's checkout. Nothing is charged: the payment page is the provider's test page, and which
+provider it is depends on the one the demo seller has connected:
+
+- **BillKit** (Mollie): Mollie's test payment page asks which outcome you want. Choose **Paid**. (Choose **Failed**
+  to see the order cancelled instead.)
+- **Stripe:** pay with Stripe's test card `4242 4242 4242 4242`, any future date, any CVC.
+- **PayPal:** sign in with a PayPal sandbox buyer account, made in PayPal's developer dashboard. Your real PayPal
+  login doesn't work there.
+
+Then get the serial from the demo shop's customer portal: sign in with the email you bought with, and the portal
+emails you a link or a code. Or skip the serial: choose **Sign in with your account** on the licence screen and approve
+the plugin in the portal. In test mode the receipt email goes only to the seller's own team, never to a buyer
+outside it, so don't wait for it.
 
 If the checkout says "This shop doesn't take payments yet.", the demo seller hasn't connected a test payment provider
 yet. The trial still works; buying waits until the seller connects one.
@@ -62,7 +72,7 @@ says no seat is free.
 
 ### 5. Watch Longshadow's subscription
 
-Buy Longshadow's monthly subscription with the test card. When a subscription isn't renewed, the licence keeps working
+Buy Longshadow's monthly subscription as in step 3. When a subscription isn't renewed, the licence keeps working
 for 3 days past the paid period, then the strip says it lapsed. **Renew** opens the customer portal. After renewing,
 **Check now** on the licence screen turns it back on at once, and a renewal made while the plugin was closed works at
 its next launch. A plugin that is already playing is never cut off mid-session.
@@ -110,8 +120,10 @@ it is public, as it is built into the plugins.
 
 Now use the plugins as in [Try the plugins](#try-the-plugins), and watch your dashboard: **Licences** lists each trial
 and licence (filter **Status** by **Trial**), and a licence's **Devices** tab shows its activations and borrowed seats.
-To buy through your own buy links, first connect a test payment provider in **Payments**; until then your checkout
-says "This shop doesn't take payments yet."
+To buy through your own buy links, first connect a payment provider in test mode in **Payments**: a BillKit test key,
+Stripe in test mode or a PayPal sandbox app. One connection takes a mode's checkouts at a time, so turn one off to try
+another. Until one is on, your checkout says "This shop doesn't take payments yet." Test receipts are emailed only to
+your account's members: buy with your own email to see one.
 
 ## What each one shows, and which SDK calls do it
 
