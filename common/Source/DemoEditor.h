@@ -1,11 +1,13 @@
 /// @file DemoEditor.h
 /// Every demo's editor: the licence strip on top, then either the demo's knobs or the SDK's
 /// ActivationComponent. The licence screen opens on its own once, when the licence turns out
-/// not to let the plugin play, and from the strip's Licence button at any time.
+/// not to let the plugin play, closes on its own when the licence starts letting it play
+/// (LicenceScreen.h), and opens from the strip's Licence button at any time.
 #pragma once
 
 #include "DemoLook.h"
 #include "LicenceBar.h"
+#include "LicenceScreen.h"
 #include "LicensedProcessor.h"
 
 #include <vector>
@@ -50,7 +52,7 @@ class DemoEditor final : public juce::AudioProcessorEditor, private juce::Change
     std::vector<std::unique_ptr<Control>> controls_;
     afterglow::juce_adapter::ActivationComponent activation_;
     bool licenceShowing_ = false;
-    bool openedForState_ = false; ///< The screen opened itself once already.
+    LicenceScreenRule screenRule_;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DemoEditor)
 };

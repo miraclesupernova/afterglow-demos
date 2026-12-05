@@ -9,6 +9,7 @@ target_sources(afterglow_demos_common INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/DemoLook.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/LicenceBar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/LicenceHints.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Source/LicenceScreen.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/LicensedProcessor.cpp)
 target_include_directories(afterglow_demos_common INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/Source)
 
@@ -30,10 +31,12 @@ if(AFTERGLOW_DEMOS_BUILD_TESTS)
 
     # The JUCE tests: each effect's audio (EmberlineDsp, WidefieldDsp, LongshadowDsp) and the
     # licence hints (LicenceHints.cpp), in a console app.
-    juce_add_console_app(afterglow_demos_juce_tests PRODUCT_NAME "Afterglow demos tests")
+    # NEEDS_CURL: on Linux, afterglow_juce refuses to build without curl (as the plugins do).
+    juce_add_console_app(afterglow_demos_juce_tests PRODUCT_NAME "Afterglow demos tests" NEEDS_CURL TRUE)
     target_sources(afterglow_demos_juce_tests PRIVATE
         tests/juce_test.cpp
         Source/LicenceHints.cpp
+        Source/LicenceScreen.cpp
         ${PROJECT_SOURCE_DIR}/emberline/Source/EmberlineDsp.cpp
         ${PROJECT_SOURCE_DIR}/widefield/Source/WidefieldDsp.cpp
         ${PROJECT_SOURCE_DIR}/longshadow/Source/LongshadowDsp.cpp)
@@ -50,8 +53,6 @@ if(AFTERGLOW_DEMOS_BUILD_TESTS)
     target_link_libraries(afterglow_demos_juce_tests
         PRIVATE afterglow_juce juce::juce_audio_processors juce::juce_dsp
         PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
-    if(AFTERGLOW_DEMOS_WARNINGS_AS_ERRORS AND NOT MSVC)
-        target_compile_options(afterglow_demos_juce_tests PRIVATE -Werror)
-    endif()
+    afterglow_demos_werror(afterglow_demos_juce_tests)
     add_test(NAME afterglow_demos_juce_tests COMMAND afterglow_demos_juce_tests)
 endif()

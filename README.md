@@ -112,19 +112,6 @@ Now use the plugins as in [Try the plugins](#try-the-plugins), and watch your da
 and licence (filter **Status** by **Trial**), and a licence's **Devices** tab shows its activations and borrowed seats.
 To buy through your own buy links, first connect a test payment provider in **Payments**; until then your checkout
 says "This shop doesn't take payments yet."
-||||||| df61215c
-- **Emberline's trial.** On the licence screen, choose **Start trial**. The strip counts down the 14 days. One trial per
-  computer: starting again resumes it, and after it ends the strip offers the buy link.
-- **Buying in test mode.** A test-mode build (the default) sells through Afterglow's test mode. **Buy** opens the buy
-  link; once the seller has connected a payment provider in test mode, pay with the provider's test card (for Stripe,
-  `4242 4242 4242 4242`, any future date, any CVC). Nothing is charged. The serial arrives by email and in the customer
-  portal. Before a provider is connected, the checkout says the product can't be bought yet.
-- **Widefield's seats.** Activate on one computer: it takes a shared seat, which goes back when you close the plugin.
-  **Borrow for 7 days** keeps it offline. On a fourth computer, with three seats taken, the strip says no seat is free.
-- **Longshadow's lapse.** When a subscription isn't renewed, the licence keeps working for 3 days past the paid period,
-  then the strip says it lapsed: **Renew** opens the customer portal; after renewing, **Check now** on the licence
-  screen turns it back on at once, and a renewal made while the plugin was closed works at its next launch. A plugin
-  that is already playing is never cut off mid-session.
 
 ## What each one shows, and which SDK calls do it
 
@@ -169,7 +156,7 @@ On Linux, first install JUCE's dependencies and libcurl's development package. O
 
 ```sh
 sudo apt-get install libasound2-dev libjack-jackd2-dev libcurl4-openssl-dev libfreetype-dev libfontconfig1-dev \
-  libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev \
+  libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev libxi-dev \
   libglu1-mesa-dev mesa-common-dev
 ```
 

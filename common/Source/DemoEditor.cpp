@@ -37,14 +37,15 @@ DemoEditor::~DemoEditor() {
 }
 
 void DemoEditor::changeListenerCallback(juce::ChangeBroadcaster*) {
-    // Once the licence is known and lets no new session play (not activated, expired,
-    // revoked), open the licence screen: that is what the customer needs next. Only once, so
-    // Back always works.
-    const auto state = license_.view().snapshot;
-    if (!openedForState_ && state.state != afterglow::LicenseState::Loading &&
-        !afterglow::allowsNewSession(state)) {
-        openedForState_ = true;
+    switch (screenRule_.next(license_.view().snapshot, licenceShowing_)) {
+    case LicenceScreenRule::Step::Open:
         showLicence(true);
+        break;
+    case LicenceScreenRule::Step::Close:
+        showLicence(false);
+        break;
+    case LicenceScreenRule::Step::Stay:
+        break;
     }
 }
 

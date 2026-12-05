@@ -2,7 +2,8 @@
 # runs the plugins' seller config (common/Source/DemoInfo.cpp) and the SDK's LicenseController
 # against the config's API, and prints what each demo's licence screen would say. Off by
 # default: -DAFTERGLOW_DEMOS_BUILD_PROBE=ON.
-juce_add_console_app(afterglow_demos_probe PRODUCT_NAME "Afterglow demos probe")
+# NEEDS_CURL: on Linux, afterglow_juce refuses to build without curl (as the plugins do).
+juce_add_console_app(afterglow_demos_probe PRODUCT_NAME "Afterglow demos probe" NEEDS_CURL TRUE)
 target_sources(afterglow_demos_probe PRIVATE
     Source/Probe.cpp
     ${PROJECT_SOURCE_DIR}/common/Source/DemoInfo.cpp
@@ -29,6 +30,4 @@ target_compile_definitions(afterglow_demos_probe PRIVATE
 target_link_libraries(afterglow_demos_probe
     PRIVATE afterglow_juce juce::juce_audio_processors
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
-if(AFTERGLOW_DEMOS_WARNINGS_AS_ERRORS AND NOT MSVC)
-    target_compile_options(afterglow_demos_probe PRIVATE -Werror)
-endif()
+afterglow_demos_werror(afterglow_demos_probe)

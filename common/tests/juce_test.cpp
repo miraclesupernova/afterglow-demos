@@ -1,8 +1,10 @@
 // Tests for the demos' JUCE code: each effect's audio (every parameter ramps; Emberline's dry
-// and wet line up at the latency it reports) and the hint beside the licence headline. No
+// and wet line up at the latency it reports), the hint beside the licence headline, and when the
+// licence screen opens and closes by itself. No
 // framework, like demos_test.cpp: each check prints what failed, and main() returns 1.
 #include "EmberlineDsp.h"
 #include "LicenceHints.h"
+#include "LicenceScreen.h"
 #include "LongshadowDsp.h"
 #include "WidefieldDsp.h"
 
@@ -252,12 +254,57 @@ void hints() {
 
 } // namespace
 
+/// When the licence screen opens and closes by itself (LicenceScreen.h).
+static void licenceScreen() {
+    using demos::LicenceScreenRule;
+    using Step = LicenceScreenRule::Step;
+    using S = afterglow::LicenseState;
+    const auto at = [](S state) { return afterglow::Snapshot{state, 0}; };
+    {
+        // The customer's path: no licence opens it, Start trial closes it.
+        LicenceScreenRule rule;
+        check(rule.next(at(S::Loading), false) == Step::Stay, "loading leaves the screen alone");
+        check(rule.next(at(S::Unlicensed), false) == Step::Open, "no licence opens the screen");
+        check(rule.next(at(S::Trial), true) == Step::Close, "a started trial closes it");
+        check(rule.next(at(S::Trial), false) == Step::Stay, "and nothing reopens it");
+    }
+    for (const auto playing : {S::Licensed, S::FloatingLeased, S::GracePeriod}) {
+        LicenceScreenRule rule;
+        rule.next(at(S::Unlicensed), false);
+        check(rule.next(at(playing), true) == Step::Close,
+              "an activation or a seat closes the screen it opened");
+    }
+    {
+        // Opened by hand while licensed: checking again keeps it open.
+        LicenceScreenRule rule;
+        check(rule.next(at(S::Licensed), false) == Step::Stay, "a licence opens nothing");
+        check(rule.next(at(S::Licensed), true) == Step::Stay, "a check while open stays open");
+    }
+    {
+        // Back while unlicensed works: the screen opens itself only once.
+        LicenceScreenRule rule;
+        rule.next(at(S::Unlicensed), false);
+        check(rule.next(at(S::Expired), false) == Step::Stay, "it opens itself only once");
+        // Licensed again with the screen closed: nothing to close.
+        check(rule.next(at(S::Licensed), false) == Step::Stay, "a closed screen stays closed");
+    }
+    {
+        // Removing the licence by hand opens nothing (it already opened, or never needed to)
+        // and a new activation then closes the screen the customer opened.
+        LicenceScreenRule rule;
+        rule.next(at(S::Licensed), false);
+        check(rule.next(at(S::Unlicensed), true) == Step::Stay, "removing keeps the screen open");
+        check(rule.next(at(S::Licensed), true) == Step::Close, "activating again closes it");
+    }
+}
+
 int main() {
     emberlineRamps();
     widefieldRamps();
     longshadowRamps();
     emberlineLatency();
     hints();
+    licenceScreen();
     if (failures == 0) {
         std::printf("ok: the demos' JUCE code\n");
     }

@@ -71,7 +71,20 @@ function(afterglow_demo_plugin target)
         PRIVATE afterglow_demos_common afterglow_juce juce::juce_audio_utils juce::juce_dsp
         PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags
                juce::juce_recommended_warning_flags)
-    if(AFTERGLOW_DEMOS_WARNINGS_AS_ERRORS AND NOT MSVC)
-        target_compile_options(${target} PRIVATE -Werror)
+    afterglow_demos_werror(${target})
+endfunction()
+
+# afterglow_demos_werror(<target>): warnings are errors in the demos' own sources compiled into
+# <target>, never in JUCE's or the SDK's, which a target compiles too and which warn
+# differently on other compilers and CPUs (JUCE's Opus code on ARM Linux, for one). A build
+# with a newer compiler than ours still succeeds.
+function(afterglow_demos_werror target)
+    if(NOT AFTERGLOW_DEMOS_WARNINGS_AS_ERRORS OR MSVC)
+        return()
     endif()
+    file(GLOB_RECURSE own CONFIGURE_DEPENDS
+        ${PROJECT_SOURCE_DIR}/common/*.cpp ${PROJECT_SOURCE_DIR}/emberline/*.cpp
+        ${PROJECT_SOURCE_DIR}/widefield/*.cpp ${PROJECT_SOURCE_DIR}/longshadow/*.cpp
+        ${PROJECT_SOURCE_DIR}/probe/*.cpp)
+    set_property(SOURCE ${own} TARGET_DIRECTORY ${target} APPEND PROPERTY COMPILE_OPTIONS -Werror)
 endfunction()
