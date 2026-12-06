@@ -34,11 +34,12 @@ option(AFTERGLOW_DEMOS_BUILD_PROBE "Build the licence probe, a command-line chec
 option(AFTERGLOW_DEMOS_WARNINGS_AS_ERRORS "Treat warnings in the demos' own code as errors" ON)
 
 include(FetchContent)
-# JUCE 9.0.3's release tarball, pinned by its SHA-256. JUCE 9 has no CLAP format;
-# clap-juce-extensions adds it, pinned by commit (it needs its git submodules).
+# JUCE 9.0.6's release tarball, pinned by its SHA-256: the newest JUCE the SDK is tested
+# against. JUCE has no CLAP format; clap-juce-extensions adds it, pinned by commit (it needs
+# its git submodules).
 FetchContent_Declare(JUCE
-    URL https://github.com/juce-framework/JUCE/archive/refs/tags/9.0.3.tar.gz
-    URL_HASH SHA256=a81e5508b8a0efa483917794ebeaff56aed3075730c405a947734413f40c1aba)
+    URL https://github.com/juce-framework/JUCE/archive/refs/tags/9.0.6.tar.gz
+    URL_HASH SHA256=103e6c9d5f17f19bc7b5485a890573609d326513aad4db6b045181f4936ef424)
 FetchContent_Declare(clap_juce_extensions
     GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions.git
     GIT_TAG 6bde108329ff9fc24404b79b8b397261a75cf6a8 # 2026-11-06

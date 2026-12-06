@@ -146,7 +146,7 @@ offset its warmth adds.
 ## Build
 
 You need CMake 3.24 or later, a C++17 compiler (Xcode on macOS, Visual Studio 2022 on Windows, GCC on Linux) and git.
-JUCE 9.0.3, clap-juce-extensions and the Afterglow JUCE SDK are fetched by CMake.
+JUCE 9.0.6, clap-juce-extensions and the Afterglow JUCE SDK are fetched by CMake.
 
 ```sh
 cmake --preset dev                  # Debug, test mode
@@ -230,6 +230,13 @@ distributed under the [GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html). 
 repository at the release's tag (`v1.0.0` for version 1.0.0). Each installer says so in its `NOTICE.txt`, which the
 macOS installer shows as its licence page. The source itself stays MIT. The Afterglow JUCE SDK is MIT. CLAP support comes from
 [clap-juce-extensions](https://github.com/free-audio/clap-juce-extensions), under its own licence.
+
+## Contributing
+
+This repository is published from Afterglow's own source, and each publish replaces its contents, so it doesn't
+take pull requests. Report a bug or ask for a change in an
+[issue](https://github.com/miraclesupernova/afterglow-demos/issues), or at <support@afterglow.audio>.
+[AGENTS.md](AGENTS.md) is the short guide for a coding agent, or a person, building these demos.
 
 ## Support
 
