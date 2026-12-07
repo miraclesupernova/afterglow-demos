@@ -17,7 +17,8 @@ class LicenceBar final : public juce::Component, private juce::ChangeListener, p
 
     /// Called when the customer asks for the licence screen, or to go back.
     std::function<void()> onLicenceClicked;
-    /// Whether the licence screen is showing: the button's label follows it.
+    /// Whether the licence screen is showing: the button's label follows it, and Buy hides (the
+    /// screen has its own).
     void setLicenceShowing(bool showing);
 
     void paint(juce::Graphics& g) override;
@@ -33,6 +34,7 @@ class LicenceBar final : public juce::Component, private juce::ChangeListener, p
     juce::String tagline_;
     juce::Label headline_, hint_;
     juce::TextButton licence_{"Licence"}, buy_{"Buy"}, renew_{"Renew"};
+    bool licenceShowing_ = false;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(LicenceBar)
 };

@@ -40,6 +40,8 @@ LicenceBar::~LicenceBar() {
 
 void LicenceBar::setLicenceShowing(bool showing) {
     licence_.setButtonText(showing ? "Back" : "Licence");
+    licenceShowing_ = showing;
+    refresh();
 }
 
 void LicenceBar::refresh() {
@@ -49,7 +51,8 @@ void LicenceBar::refresh() {
     const auto offer =
         offerFor(model_, view, JucePlugin_Name, JucePlugin_VersionString, releaseDateUnix());
     hint_.setText(offer.hint.isNotEmpty() ? offer.hint : tagline_, juce::dontSendNotification);
-    buy_.setVisible(offer.buy && buyLink().isNotEmpty());
+    // The licence screen has its own Buy (PluginConfig::buyUrl): one is enough.
+    buy_.setVisible(offer.buy && buyLink().isNotEmpty() && !licenceShowing_);
     renew_.setVisible(offer.renew && portalLink().isNotEmpty());
     resized();
 }

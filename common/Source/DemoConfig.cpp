@@ -6,6 +6,9 @@
 afterglow::juce_adapter::PluginConfig afterglow::juce_adapter::pluginConfig() {
     auto c = demos::sellerConfig(DEMOS_PRODUCT);
     c.offersTrial = DEMOS_TRIAL != 0; // Widefield and Longshadow are sold without a trial
+    // The licence screen's Buy and Renew, and "Buy to update" when a trial is offered an update
+    // (trials download no installers).
+    c.buyUrl = DEMOS_BUY;
     return c;
 }
 
