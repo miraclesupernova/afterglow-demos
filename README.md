@@ -15,6 +15,15 @@ subscription, using only the SDK's public API.
 
 Each builds as VST3, AU (macOS), CLAP and a standalone app, on macOS, Windows and Linux.
 
+Each has a look of its own, set in a few lines with the SDK's `Branding`: the knobs, the licence strip and the SDK's
+licence screen all draw in it.
+
+| Plugin | The effect | The licence screen |
+|---|---|---|
+| **Emberline**, amber on deep indigo | ![Emberline's knobs under the licence strip, during its trial](emberline/docs/emberline.png) | ![Emberline's licence screen: activate a serial, start the free trial, or work offline](emberline/docs/emberline-licence.png) |
+| **Widefield**, indigo on warm paper | ![Widefield's knobs under the licence strip, on a shared seat](widefield/docs/widefield.png) | ![Widefield's licence screen: the seat, with Give seat back and Borrow for 7 days](widefield/docs/widefield-licence.png) |
+| **Longshadow**, soft amber on a darker night | ![Longshadow's knobs under the licence strip, subscribed and paid](longshadow/docs/longshadow.png) | ![Longshadow's licence screen: the subscription, paid until its date](longshadow/docs/longshadow-licence.png) |
+
 There are two ways to use this repository:
 
 - **[Try the plugins](#try-the-plugins)** as a buyer would: install them, start a trial, buy in test mode,
@@ -136,7 +145,9 @@ your account's members: buy with your own email to see one.
 | The strip: where the licence stands, kept current | `common/Source/LicenceBar.cpp` | `LicenseController` (a `ChangeBroadcaster`), `View`, `headline()`, `checkNow()` |
 | Each model's own words: trial, borrowed seat, lapsed subscription | `common/Source/LicenceHints.cpp` | `View::snapshot`, `View::claims`, `View::borrowHeldUntil`, `View::isSubscription()`, `View::paidThroughUnix()`, `View::ownedOutright()` |
 | Whether the licence covers this build's release | `common/Source/LicenceHints.cpp` | `View::coversBuild()` |
-| The licence screen and knobs in one look | `common/Source/DemoLook.cpp` | `SkinLookAndFeel` |
+| Each demo's look: an accent and a background, from which the whole theme is derived, and a token changed | `<plugin>/Source/<Plugin>Processor.cpp` | `Branding`, `Branding::adjustTheme` |
+| The licence screen, knobs and strip in one look | `common/Source/DemoLook.cpp`, `common/Source/LicenceBar.cpp` | `SkinLookAndFeel`, `ActivationComponent::setBranding()` |
+| The pictures above, drawn offscreen from the real editor | `shots/` | `Component::createComponentSnapshot()`, `previewScreens()` |
 
 The effects themselves are apart from the licensing, in `<plugin>/Source/<Plugin>Dsp.cpp`. Every parameter ramps to
 its new value, so automation never clicks. Emberline oversamples with linear-phase filters, delays its dry signal to

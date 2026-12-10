@@ -9,11 +9,11 @@ namespace demos {
 LicenceBar::LicenceBar(afterglow::juce_adapter::LicenseController& license, Model model,
                        juce::String tagline)
     : license_(license), model_(model), tagline_(std::move(tagline)) {
-    headline_.setFont(juce::FontOptions(15.0F, juce::Font::bold));
-    hint_.setFont(juce::FontOptions(13.0F));
     hint_.setMinimumHorizontalScale(1.0F);
+    headline_.setJustificationType(juce::Justification::centredLeft);
+    // Up to two lines from the top: a lapsed subscription's hint needs both.
+    hint_.setJustificationType(juce::Justification::topLeft);
     for (auto* l : {&headline_, &hint_}) {
-        l->setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(*l);
     }
     licence_.onClick = [this] {
@@ -24,8 +24,8 @@ LicenceBar::LicenceBar(afterglow::juce_adapter::LicenseController& license, Mode
     // Links open in the system browser: the checkout and the portal are web pages.
     buy_.onClick = [] { juce::URL(buyLink()).launchInDefaultBrowser(); };
     renew_.onClick = [] { juce::URL(portalLink()).launchInDefaultBrowser(); };
-    buy_.setToggleState(true, juce::dontSendNotification); // the skin fills a toggled button
-    buy_.setClickingTogglesState(false);
+    // The strip's one filled button: the skin fills the primary in the demo's accent.
+    afterglow::juce_adapter::setButtonRole(buy_, afterglow::juce_adapter::ButtonRole::primary);
     addAndMakeVisible(licence_);
     addChildComponent(buy_);
     addChildComponent(renew_);
@@ -57,6 +57,18 @@ void LicenceBar::refresh() {
     resized();
 }
 
+void LicenceBar::lookAndFeelChanged() {
+    const auto* look = dynamic_cast<DemoLook*>(&getLookAndFeel());
+    if (look == nullptr) {
+        return;
+    }
+    // The licence screen's type: the headline semibold, the hint quieter, as its own are.
+    headline_.setFont(look->uiFont(15.0F, 600));
+    hint_.setFont(look->uiFont(13.0F, 400));
+    headline_.setColour(juce::Label::textColourId, look->theme().text);
+    hint_.setColour(juce::Label::textColourId, look->theme().text2);
+}
+
 void LicenceBar::paint(juce::Graphics& g) {
     const auto* look = dynamic_cast<DemoLook*>(&getLookAndFeel());
     const auto& p = look != nullptr ? look->palette() : afterglow::juce_adapter::skin::kDark;
@@ -64,7 +76,8 @@ void LicenceBar::paint(juce::Graphics& g) {
     auto area = getLocalBounds().reduced(16, 10);
     auto title = area.removeFromTop(26);
     g.setColour(juce::Colour(p.text));
-    g.setFont(juce::FontOptions(22.0F, juce::Font::bold));
+    g.setFont(look != nullptr ? look->uiFont(22.0F, 600)
+                              : juce::Font(juce::FontOptions(22.0F, juce::Font::bold)));
     const juce::String name = JucePlugin_Name;
     g.drawText(name, title, juce::Justification::centredLeft);
     // Test builds say so, as the checkout does: nothing they activate is a real purchase.
@@ -78,7 +91,8 @@ void LicenceBar::paint(juce::Graphics& g) {
         g.setColour(juce::Colour(p.testStripe));
         g.fillRoundedRectangle(badge.toFloat(), afterglow::juce_adapter::skin::kRadiusChip);
         g.setColour(juce::Colour(p.testInk));
-        g.setFont(juce::FontOptions(12.0F, juce::Font::bold));
+        g.setFont(look != nullptr ? look->uiFont(12.0F, 600)
+                                  : juce::Font(juce::FontOptions(12.0F, juce::Font::bold)));
         g.drawText("TEST", badge, juce::Justification::centred);
     }
     g.setColour(juce::Colour(p.line));
@@ -97,7 +111,7 @@ void LicenceBar::resized() {
     }
     area.removeFromTop(4);
     headline_.setBounds(area.removeFromTop(20));
-    hint_.setBounds(area.removeFromTop(20));
+    hint_.setBounds(area.removeFromTop(kHintHeight));
 }
 
 } // namespace demos

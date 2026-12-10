@@ -41,7 +41,10 @@ A secret (`agsk_`) or restricted (`agrk_`) key never belongs in one.
   SDK: `pluginConfig()` in `DemoConfig.cpp`, licensing started from `prepareToPlay` and audio gated
   after the effect in `LicensedProcessor.cpp`, the licence screen in `DemoEditor.cpp`, the licence
   strip in `LicenceBar.cpp`. Copy its patterns, not its values.
-- `<plugin>/Source/` holds each effect's DSP, apart from the licensing.
+- `<plugin>/Source/` holds each effect's DSP, apart from the licensing, and its look: a `Branding`
+  in `<Plugin>Processor.cpp` that the knobs, the strip and the licence screen all draw in.
+- `shots/` draws each plugin's editor offscreen to the pictures in `<plugin>/docs/`
+  (`-DAFTERGLOW_DEMOS_BUILD_SHOTS=ON`); redraw them after changing a look.
 - `cmake/AfterglowSdk.cmake` pins the SDK: a release archive by its SHA-256, or a commit.
 - `scripts/` holds the setup, packaging and release scripts; each script's header lists its
   arguments and the variables it reads.

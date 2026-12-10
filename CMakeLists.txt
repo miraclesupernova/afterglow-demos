@@ -31,6 +31,7 @@ endif()
 
 option(AFTERGLOW_DEMOS_BUILD_TESTS "Build the tests of the demos' pure code" ON)
 option(AFTERGLOW_DEMOS_BUILD_PROBE "Build the licence probe, a command-line check of the demos' licensing" OFF)
+option(AFTERGLOW_DEMOS_BUILD_SHOTS "Build <Plugin>_Shots, which draw each plugin's editor to PNG files" OFF)
 option(AFTERGLOW_DEMOS_WARNINGS_AS_ERRORS "Treat warnings in the demos' own code as errors" ON)
 
 include(FetchContent)

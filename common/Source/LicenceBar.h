@@ -11,6 +11,9 @@ namespace demos {
 /// A ChangeListener on the controller that keeps the headline current.
 class LicenceBar final : public juce::Component, private juce::ChangeListener, private juce::Timer {
   public:
+    /// The strip's height: the name, the headline and two lines of hint.
+    static constexpr int kHeight = 108;
+
     LicenceBar(afterglow::juce_adapter::LicenseController& license, Model model,
                juce::String tagline);
     ~LicenceBar() override;
@@ -23,8 +26,12 @@ class LicenceBar final : public juce::Component, private juce::ChangeListener, p
 
     void paint(juce::Graphics& g) override;
     void resized() override;
+    /// Takes the type and the words' colours from the look (the demo's SkinLookAndFeel).
+    void lookAndFeelChanged() override;
 
   private:
+    static constexpr int kHintHeight = 36; ///< Two lines of the hint's 13-pixel type.
+
     void changeListenerCallback(juce::ChangeBroadcaster*) override { refresh(); }
     void timerCallback() override { refresh(); } // "Trial: 9 days left" moves on its own
     void refresh();

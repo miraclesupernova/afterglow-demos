@@ -53,6 +53,19 @@ void EmberlineProcessor::processEffect(juce::AudioBuffer<float>& buffer) {
     dsp_.process(buffer, settings());
 }
 
+namespace {
+
+/// Afterglow's own look: amber on deep indigo, as its console and checkout are.
+afterglow::juce_adapter::Branding emberlineLook() {
+    afterglow::juce_adapter::Branding b;
+    b.appearance = afterglow::juce_adapter::Branding::Appearance::dark;
+    b.background = juce::Colour(0xFF15122B);
+    b.accent = juce::Colour(0xFFFFC062);
+    return b;
+}
+
+} // namespace
+
 juce::AudioProcessorEditor* EmberlineProcessor::createEditor() {
     return new demos::DemoEditor(*this, {demos::Model::Perpetual,
                                          "A soft saturator: warmth and grit, never harsh.",
@@ -60,7 +73,8 @@ juce::AudioProcessorEditor* EmberlineProcessor::createEditor() {
                                           {"warmth", "Warmth"},
                                           {"tone", "Tone"},
                                           {"mix", "Mix"},
-                                          {"output", "Output"}}});
+                                          {"output", "Output"}},
+                                         emberlineLook()});
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() {

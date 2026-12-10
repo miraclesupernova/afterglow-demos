@@ -52,6 +52,27 @@ void LongshadowProcessor::processEffect(juce::AudioBuffer<float>& buffer) {
     dsp_.process(buffer, settings());
 }
 
+namespace {
+
+/// Afterglow's palette after dusk: a darker indigo night, and the last of the light in a
+/// softer, warmer amber.
+afterglow::juce_adapter::Branding longshadowLook() {
+    afterglow::juce_adapter::Branding b;
+    b.appearance = afterglow::juce_adapter::Branding::Appearance::dark;
+    b.background = juce::Colour(0xFF0D0B1A);
+    b.accent = juce::Colour(0xFFF59E5B);
+    // Square-ish corners: a quieter, more technical shape than Emberline's.
+    b.adjustTheme = [](afterglow::juce_adapter::Theme& t) {
+        t.radii.card = 6;
+        t.radii.track = 6;
+        t.radii.control = 5;
+        t.radii.segment = 4;
+    };
+    return b;
+}
+
+} // namespace
+
 juce::AudioProcessorEditor* LongshadowProcessor::createEditor() {
     return new demos::DemoEditor(*this, {demos::Model::Subscription,
                                          "A delay in milliseconds: no tempo, just time.",
@@ -59,7 +80,8 @@ juce::AudioProcessorEditor* LongshadowProcessor::createEditor() {
                                           {"feedback", "Feedback"},
                                           {"damping", "Damping"},
                                           {"spread", "Spread"},
-                                          {"mix", "Mix"}}});
+                                          {"mix", "Mix"}},
+                                         longshadowLook()});
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() {

@@ -25,6 +25,9 @@ struct EditorSpec {
     Model model = Model::Perpetual;
     juce::String tagline;    ///< What the effect does, while the licence has nothing to say.
     std::vector<Knob> knobs; ///< Left to right.
+    /// The demo's look: its accent and background, from which the SDK derives the whole theme
+    /// of the licence screens; the knobs and the licence strip follow it.
+    afterglow::juce_adapter::Branding branding;
 };
 
 /// The editor; the processor must outlive it, as JUCE guarantees.
@@ -36,9 +39,12 @@ class DemoEditor final : public juce::AudioProcessorEditor, private juce::Change
     void paint(juce::Graphics& g) override;
     void resized() override;
 
+    /// Shows the licence screen in place of the knobs, or the knobs again: what the strip's
+    /// Licence and Back buttons do.
+    void showLicence(bool show);
+
   private:
     void changeListenerCallback(juce::ChangeBroadcaster*) override;
-    void showLicence(bool show);
 
     struct Control {
         juce::Slider slider{juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::TextBoxBelow};
@@ -51,6 +57,7 @@ class DemoEditor final : public juce::AudioProcessorEditor, private juce::Change
     LicenceBar bar_;
     std::vector<std::unique_ptr<Control>> controls_;
     afterglow::juce_adapter::ActivationComponent activation_;
+    juce::Rectangle<int> knobsCard_; ///< Where the knobs sit, drawn as a card behind them.
     bool licenceShowing_ = false;
     LicenceScreenRule screenRule_;
 

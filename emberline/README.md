@@ -4,6 +4,12 @@ A soft saturator. Drive pushes the signal into a tanh curve at twice the sample 
 
 **How it's sold:** Node-locked and perpetual, on up to two computers, with a 14-day trial. Offline licence files are allowed.
 
+**Its look:** amber on deep indigo, Afterglow's own colours (`emberlineLook()` in `EmberlineProcessor.cpp`).
+
+| During the trial | The licence screen, as a new customer finds it |
+|---|---|
+| ![Emberline's knobs under the licence strip, during its trial](docs/emberline.png) | ![Emberline's licence screen: activate a serial, start the free trial, or work offline](docs/emberline-licence.png) |
+
 The licensing is `../common`'s; this folder holds the effect (`EmberlineDsp`) and its parameters (`EmberlineProcessor`).
 `EmberlineCurve.h` is the transfer curve. Both are tested in `../common/tests`.
 
