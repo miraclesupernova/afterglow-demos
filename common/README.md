@@ -7,7 +7,7 @@ The code the three demos share, compiled into each plugin with that plugin's pro
 | `DemoConfig.cpp` | `pluginConfig()`, the SDK's hook, for the plugin's own product, and its buy link. |
 | `DemoInfo.cpp` | The seller's side of the config: the account, publishable key, signing keys and API (`sellerConfig()`), the mode, the portal and the release date. |
 | `LicensedProcessor` | The licensing around the audio: `PluginSession::prepare()` in `prepareToPlay`, the effect, then `LicenseGate::process()` on every block. Each demo subclasses it. |
-| `LicenceBar` | The strip across the top: the SDK's `headline()`, the demo's hint, and the Licence, Buy and Renew buttons. |
+| `LicenceBar` | The strip across the top: the SDK's `headline()`, the demo's hint, and the Licence, Buy and Renew buttons, with Feedback in a demo that takes it (Emberline). |
 | `LicenceHints` | What each licence model says beside the headline (trial, borrowed seat, lapsed subscription), and the `coversBuild()` check. |
 | `DemoEditor` | The knobs, or the SDK's `ActivationComponent` when the customer opens the licence screen. It opens by itself once when the licence doesn't let the plugin play. |
 | `DemoLook` | The SDK's `SkinLookAndFeel` with knobs drawn to match. |

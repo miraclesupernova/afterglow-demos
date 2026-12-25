@@ -24,6 +24,7 @@ DemoEditor::DemoEditor(LicensedProcessor& owner, EditorSpec spec)
         controls_.push_back(std::move(control));
     }
     bar_.onLicenceClicked = [this] { showLicence(!licenceShowing_); };
+    bar_.setOnFeedback(spec.onFeedback);
     addAndMakeVisible(bar_);
     activation_.setBranding(spec.branding);
     addChildComponent(activation_);

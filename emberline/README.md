@@ -10,6 +10,8 @@ A soft saturator. Drive pushes the signal into a tanh curve at twice the sample 
 |---|---|
 | ![Emberline's knobs under the licence strip, during its trial](docs/emberline.png) | ![Emberline's licence screen: activate a serial, start the free trial, or work offline](docs/emberline-licence.png) |
 
+**Feedback:** the strip's Feedback button opens the SDK's form, where anyone using the plugin, with a licence or not, sends you a bug report or an idea. It is one member of the processor, `PluginFeedback feedback_`, and one call, `feedback_.open()`. Turn feedback on in your console first (**Settings > Account**): until then the form says it isn't available.
+
 The licensing is `../common`'s; this folder holds the effect (`EmberlineDsp`) and its parameters (`EmberlineProcessor`).
 `EmberlineCurve.h` is the transfer curve. Both are tested in `../common/tests`.
 

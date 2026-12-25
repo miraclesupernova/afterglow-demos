@@ -28,6 +28,8 @@ struct EditorSpec {
     /// The demo's look: its accent and background, from which the SDK derives the whole theme
     /// of the licence screens; the knobs and the licence strip follow it.
     afterglow::juce_adapter::Branding branding;
+    /// Opens the plugin's feedback form, from a button in the strip; none, no button.
+    std::function<void()> onFeedback = {};
 };
 
 /// The editor; the processor must outlive it, as JUCE guarantees.

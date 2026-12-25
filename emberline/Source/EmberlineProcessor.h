@@ -1,6 +1,7 @@
 /// @file EmberlineProcessor.h
 /// Emberline: drive into a soft curve at twice the sample rate, a tone control, a dry/wet mix
-/// and an output trim (EmberlineDsp). The licence is LicensedProcessor's.
+/// and an output trim (EmberlineDsp). The licence is LicensedProcessor's; the strip's Feedback
+/// button opens the SDK's feedback form.
 #pragma once
 
 #include "EmberlineDsp.h"
@@ -25,6 +26,8 @@ class EmberlineProcessor final : public demos::LicensedProcessor {
     std::atomic<float>* mix_;
     std::atomic<float>* output_;
     demos::EmberlineDsp dsp_;
+    // Here, not in the editor: what was typed, and a message on its way, outlive the window.
+    afterglow::juce_adapter::PluginFeedback feedback_;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(EmberlineProcessor)
 };

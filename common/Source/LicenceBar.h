@@ -1,7 +1,7 @@
 /// @file LicenceBar.h
 /// The strip across the top of every demo: its name, the SDK's headline for the licence, the
-/// demo's hint (LicenceHints.h), and the buttons that fit: the licence screen, the buy link,
-/// the customer portal. It listens to the LicenseController, on the message thread.
+/// demo's hint (LicenceHints.h), and the buttons that fit: the licence screen, feedback, the
+/// buy link, the customer portal. It listens to the LicenseController, on the message thread.
 #pragma once
 
 #include "LicenceHints.h"
@@ -20,6 +20,8 @@ class LicenceBar final : public juce::Component, private juce::ChangeListener, p
 
     /// Called when the customer asks for the licence screen, or to go back.
     std::function<void()> onLicenceClicked;
+    /// Shows a Feedback button that calls this. Before it, there is none.
+    void setOnFeedback(std::function<void()> onFeedback);
     /// Whether the licence screen is showing: the button's label follows it, and Buy hides (the
     /// screen has its own).
     void setLicenceShowing(bool showing);
@@ -40,7 +42,7 @@ class LicenceBar final : public juce::Component, private juce::ChangeListener, p
     Model model_;
     juce::String tagline_;
     juce::Label headline_, hint_;
-    juce::TextButton licence_{"Licence"}, buy_{"Buy"}, renew_{"Renew"};
+    juce::TextButton licence_{"Licence"}, feedback_{"Feedback"}, buy_{"Buy"}, renew_{"Renew"};
     bool licenceShowing_ = false;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(LicenceBar)

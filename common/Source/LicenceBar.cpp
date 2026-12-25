@@ -27,6 +27,7 @@ LicenceBar::LicenceBar(afterglow::juce_adapter::LicenseController& license, Mode
     // The strip's one filled button: the skin fills the primary in the demo's accent.
     afterglow::juce_adapter::setButtonRole(buy_, afterglow::juce_adapter::ButtonRole::primary);
     addAndMakeVisible(licence_);
+    addChildComponent(feedback_);
     addChildComponent(buy_);
     addChildComponent(renew_);
     license_.addChangeListener(this);
@@ -36,6 +37,12 @@ LicenceBar::LicenceBar(afterglow::juce_adapter::LicenseController& license, Mode
 
 LicenceBar::~LicenceBar() {
     license_.removeChangeListener(this);
+}
+
+void LicenceBar::setOnFeedback(std::function<void()> onFeedback) {
+    feedback_.setVisible(onFeedback != nullptr);
+    feedback_.onClick = std::move(onFeedback);
+    resized();
 }
 
 void LicenceBar::setLicenceShowing(bool showing) {
@@ -103,7 +110,7 @@ void LicenceBar::resized() {
     auto area = getLocalBounds().reduced(16, 10);
     auto title = area.removeFromTop(26);
     licence_.setBounds(title.removeFromRight(96));
-    for (auto* b : {&buy_, &renew_}) {
+    for (auto* b : {&feedback_, &buy_, &renew_}) {
         if (b->isVisible()) {
             title.removeFromRight(8);
             b->setBounds(title.removeFromRight(84));

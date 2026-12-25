@@ -67,6 +67,7 @@ afterglow::juce_adapter::Branding emberlineLook() {
 } // namespace
 
 juce::AudioProcessorEditor* EmberlineProcessor::createEditor() {
+    feedback_.setBranding(emberlineLook());
     return new demos::DemoEditor(*this, {demos::Model::Perpetual,
                                          "A soft saturator: warmth and grit, never harsh.",
                                          {{"drive", "Drive"},
@@ -74,7 +75,8 @@ juce::AudioProcessorEditor* EmberlineProcessor::createEditor() {
                                           {"tone", "Tone"},
                                           {"mix", "Mix"},
                                           {"output", "Output"}},
-                                         emberlineLook()});
+                                         emberlineLook(),
+                                         [this] { feedback_.open(); }});
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() {
