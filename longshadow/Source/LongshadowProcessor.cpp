@@ -58,7 +58,7 @@ namespace {
 /// softer, warmer amber.
 afterglow::juce_adapter::Branding longshadowLook() {
     afterglow::juce_adapter::Branding b;
-    b.appearance = afterglow::juce_adapter::Branding::Appearance::dark;
+    b.appearance = afterglow::juce_adapter::Branding::Appearance::Dark;
     b.background = juce::Colour(0xFF0D0B1A);
     b.accent = juce::Colour(0xFFF59E5B);
     // Square-ish corners: a quieter, more technical shape than Emberline's.

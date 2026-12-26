@@ -25,7 +25,7 @@ LicenceBar::LicenceBar(afterglow::juce_adapter::LicenseController& license, Mode
     buy_.onClick = [] { juce::URL(buyLink()).launchInDefaultBrowser(); };
     renew_.onClick = [] { juce::URL(portalLink()).launchInDefaultBrowser(); };
     // The strip's one filled button: the skin fills the primary in the demo's accent.
-    afterglow::juce_adapter::setButtonRole(buy_, afterglow::juce_adapter::ButtonRole::primary);
+    afterglow::juce_adapter::setButtonRole(buy_, afterglow::juce_adapter::ButtonRole::Primary);
     addAndMakeVisible(licence_);
     addChildComponent(feedback_);
     addChildComponent(buy_);

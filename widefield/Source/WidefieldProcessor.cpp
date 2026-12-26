@@ -47,7 +47,7 @@ namespace {
 /// Afterglow's palette turned to day: deep indigo on its warm paper, for a light theme.
 afterglow::juce_adapter::Branding widefieldLook() {
     afterglow::juce_adapter::Branding b;
-    b.appearance = afterglow::juce_adapter::Branding::Appearance::light;
+    b.appearance = afterglow::juce_adapter::Branding::Appearance::Light;
     b.background = juce::Colour(0xFFF7F2EC);
     b.accent = juce::Colour(0xFF3B2F7A);
     return b;

@@ -58,7 +58,7 @@ namespace {
 /// Afterglow's own look: amber on deep indigo, as its console and checkout are.
 afterglow::juce_adapter::Branding emberlineLook() {
     afterglow::juce_adapter::Branding b;
-    b.appearance = afterglow::juce_adapter::Branding::Appearance::dark;
+    b.appearance = afterglow::juce_adapter::Branding::Appearance::Dark;
     b.background = juce::Colour(0xFF15122B);
     b.accent = juce::Colour(0xFFFFC062);
     return b;
