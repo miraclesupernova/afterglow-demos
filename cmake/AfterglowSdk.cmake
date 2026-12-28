@@ -5,12 +5,12 @@
 # repository instead with AFTERGLOW_SDK_GIT_COMMIT. To build against a checkout of the SDK on
 # disk, pass -DFETCHCONTENT_SOURCE_DIR_AFTERGLOW=/path/to/afterglow-juce.
 
-set(AFTERGLOW_SDK_VERSION "0.13.0" CACHE STRING "The Afterglow JUCE SDK release to build against")
+set(AFTERGLOW_SDK_VERSION "0.13.1" CACHE STRING "The Afterglow JUCE SDK release to build against")
 set(AFTERGLOW_SDK_URL
     "https://github.com/miraclesupernova/afterglow-juce/releases/download/v${AFTERGLOW_SDK_VERSION}/afterglow-juce-${AFTERGLOW_SDK_VERSION}.tar.gz"
     CACHE STRING "The SDK's release archive")
 # The archive's line in the release's SHA256SUMS.
-set(AFTERGLOW_SDK_SHA256 "38f49ac52d009ffbe18ebf422ae70e8600e715c76ac5800a0afd4174edbb1d49"
+set(AFTERGLOW_SDK_SHA256 "0220b874091211415555453f9978049251c383f3287bdaec0ae2549212dce281"
     CACHE STRING "The SDK archive's SHA-256")
 # An unreleased SDK: a full commit hash of github.com/miraclesupernova/afterglow-juce. Set, it
 # wins over the archive.
