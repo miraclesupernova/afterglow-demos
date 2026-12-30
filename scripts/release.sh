@@ -12,7 +12,8 @@
 # publishes. dist/<mode>/MODE must name the mode asked for: package.sh writes it once every
 # plugin of a build of that mode is packaged, so another mode's binaries are never published.
 #
-#   AFTERGLOW_API_KEY      a secret key of that mode, or a restricted key with releases:write
+#   AFTERGLOW_API_KEY      a secret key of that mode, or a restricted key with releases:read
+#                          and releases:write
 #                          (read by the CLI; never put it on a command line)
 #   AFTERGLOW_CLI          the afterglow CLI to run (default: afterglow on the PATH)
 #   AFTERGLOW_DEMOS_CONFIG the config holding the product IDs (default: config/<mode>.cmake);

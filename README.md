@@ -224,7 +224,7 @@ AAX as in the other formats.
 `scripts/release.sh test|live` publishes `dist/test/` or `dist/live/` as each plugin's release on Afterglow with the
 [afterglow CLI](https://github.com/miraclesupernova/afterglow-cli), so customers download them from the customer portal
 and running plugins are offered the update. It needs a secret key of that mode, or a restricted key with
-`releases:write`, in `AFTERGLOW_API_KEY`. It publishes only what `scripts/package.sh` packaged from a build of that
+`releases:read` and `releases:write`, in `AFTERGLOW_API_KEY`. It publishes only what `scripts/package.sh` packaged from a build of that
 mode, so a test build never goes out as live.
 
 ## Built with JUCE: licences

@@ -5,6 +5,10 @@
 #include "DemoLook.h"
 
 namespace demos {
+namespace {
+// The TEST badge's colours, on any theme: the checkout's.
+const juce::Colour kTestBadge{0xFFFFB95AU}, kTestInk{0xFF2A1505U};
+} // namespace
 
 LicenceBar::LicenceBar(afterglow::juce_adapter::LicenseController& license, Model model,
                        juce::String tagline)
@@ -78,11 +82,11 @@ void LicenceBar::lookAndFeelChanged() {
 
 void LicenceBar::paint(juce::Graphics& g) {
     const auto* look = dynamic_cast<DemoLook*>(&getLookAndFeel());
-    const auto& p = look != nullptr ? look->palette() : afterglow::juce_adapter::skin::kDark;
-    g.fillAll(juce::Colour(p.surface));
+    const auto t = look != nullptr ? look->theme() : afterglow::juce_adapter::Theme{};
+    g.fillAll(t.field);
     auto area = getLocalBounds().reduced(16, 10);
     auto title = area.removeFromTop(26);
-    g.setColour(juce::Colour(p.text));
+    g.setColour(t.text);
     g.setFont(look != nullptr ? look->uiFont(22.0F, 600)
                               : juce::Font(juce::FontOptions(22.0F, juce::Font::bold)));
     const juce::String name = JucePlugin_Name;
@@ -95,14 +99,14 @@ void LicenceBar::paint(juce::Graphics& g) {
                        juce::GlyphArrangement::getStringWidthInt(g.getCurrentFont(), name) + 12)
                 .withWidth(48)
                 .reduced(0, 4);
-        g.setColour(juce::Colour(p.testStripe));
-        g.fillRoundedRectangle(badge.toFloat(), afterglow::juce_adapter::skin::kRadiusChip);
-        g.setColour(juce::Colour(p.testInk));
+        g.setColour(kTestBadge);
+        g.fillRoundedRectangle(badge.toFloat(), 8.0F);
+        g.setColour(kTestInk);
         g.setFont(look != nullptr ? look->uiFont(12.0F, 600)
                                   : juce::Font(juce::FontOptions(12.0F, juce::Font::bold)));
         g.drawText("TEST", badge, juce::Justification::centred);
     }
-    g.setColour(juce::Colour(p.line));
+    g.setColour(t.border);
     g.fillRect(getLocalBounds().removeFromBottom(1));
 }
 

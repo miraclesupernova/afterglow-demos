@@ -16,8 +16,6 @@ class DemoLook final : public afterglow::juce_adapter::SkinLookAndFeel {
                           float startAngle, float endAngle, juce::Slider& slider) override;
     /// The knob's value, in the licence screen's typeface.
     juce::Label* createSliderTextBox(juce::Slider& slider) override;
-
-    juce::Colour colour(std::uint32_t argb) const { return juce::Colour(argb); }
 };
 
 } // namespace demos
