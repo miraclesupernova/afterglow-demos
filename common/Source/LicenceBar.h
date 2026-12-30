@@ -22,8 +22,8 @@ class LicenceBar final : public juce::Component, private juce::ChangeListener, p
     std::function<void()> onLicenceClicked;
     /// Shows a Feedback button that calls this. Before it, there is none.
     void setOnFeedback(std::function<void()> onFeedback);
-    /// Whether the licence screen is showing: the button's label follows it, and Buy hides (the
-    /// screen has its own).
+    /// Whether the licence screen is showing: the button's label follows it, and Buy and the TEST
+    /// badge hide (the screen has its own).
     void setLicenceShowing(bool showing);
 
     void paint(juce::Graphics& g) override;

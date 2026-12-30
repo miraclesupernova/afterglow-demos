@@ -53,6 +53,7 @@ void LicenceBar::setLicenceShowing(bool showing) {
     licence_.setButtonText(showing ? "Back" : "Licence");
     licenceShowing_ = showing;
     refresh();
+    repaint(); // the TEST badge follows it
 }
 
 void LicenceBar::refresh() {
@@ -91,8 +92,9 @@ void LicenceBar::paint(juce::Graphics& g) {
                               : juce::Font(juce::FontOptions(22.0F, juce::Font::bold)));
     const juce::String name = JucePlugin_Name;
     g.drawText(name, title, juce::Justification::centredLeft);
-    // Test builds say so, as the checkout does: nothing they activate is a real purchase.
-    if (modeName() == "test") {
+    // Test builds say so, as the checkout does: nothing they activate is a real purchase. The
+    // licence screen has the SDK's own mark: one is enough.
+    if (modeName() == "test" && !licenceShowing_) {
         const auto badge =
             title
                 .withX(title.getX() +

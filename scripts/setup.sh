@@ -140,7 +140,7 @@ edition "$longshadow" "$long_policy" "Longshadow monthly" longshadow \
 
 # Every signing key listed, as a plugin build embeds them.
 call GET /v1/signing_keys && want 200
-keys=$(field '[.keys[] | "\(.id):\(.public_key)"] | join(" ")')
+keys=$(field '[.data[] | "\(.id):\(.public_key)"] | join(" ")')
 [[ -n $keys ]] || die "the account lists no signing key"
 
 # The checkout and the portal sit beside the API: api.X gives checkout.X and portal.X.

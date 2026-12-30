@@ -33,8 +33,9 @@ expect() {
 # The stand-in API: /v1/account answers in test mode, and the account has an Emberline
 # product. A device grant for it is started with agpk_test_good (the account's key); with
 # agpk_test_other it answers as for another account's key (404), with anything else as for a
-# key it doesn't know (401). Anything else is 404. Each request's method and path go to
-# requests.log.
+# key it doesn't know (401). The secret key agsk_test_full also finds no policies or editions, may
+# create them, and lists two signing keys. Anything else is 404. Each request's method and path go
+# to requests.log.
 cat >"$work/api.py" <<'EOF'
 import http.server, json, sys
 log = open(sys.argv[2], "a", buffering=1)
@@ -42,7 +43,15 @@ class API(http.server.BaseHTTPRequestHandler):
     def answer(self):
         log.write(f"{self.command} {self.path}\n")
         key = self.headers.get("Authorization", "").removeprefix("Bearer ")
-        if self.path == "/v1/account":
+        full = key == "agsk_test_full"
+        if full and self.command == "POST":
+            body, status = '{"id": "new_x"}', 201
+        elif full and self.path == "/v1/signing_keys":
+            keys = [{"id": "sgk_a", "public_key": "AAA", "state": "active"}, {"id": "sgk_n", "public_key": "BBB", "state": "next"}]
+            body, status = json.dumps({"data": keys}), 200
+        elif full and self.path.startswith(("/v1/policies?", "/v1/editions?")):
+            body, status = '{"data": [], "has_more": false}', 200
+        elif self.path == "/v1/account":
             body, status = json.dumps({"id": "acc_x", "name": "X", "mode": "test", "portal_slug": "x"}), 200
         elif self.path.startswith("/v1/products?"):
             body, status = json.dumps({"data": [{"id": "prd_e", "name": "Emberline"}], "has_more": False}), 200
@@ -104,6 +113,17 @@ fi
 # A list that failed is no answer: nothing may be created in its place.
 if grep -q "POST /v1/policies" "$work/requests.log"; then
 	echo "FAIL: a failed list was taken for an empty one, and a policy created"
+	failures=$((failures + 1))
+fi
+
+# A whole run, to the config: every signing key the API lists goes into it.
+full=$work/full.cmake
+if AFTERGLOW_SECRET_KEY=agsk_test_full AFTERGLOW_PUBLISHABLE_KEY=agpk_test_good \
+	"$here/setup.sh" test --api "$api" --out "$full" 2>"$work/full.log" &&
+	grep -qF 'set(AFTERGLOW_DEMOS_SIGNING_KEYS "sgk_a:AAA sgk_n:BBB")' "$full"; then
+	echo "ok: a whole run writes the config, with every signing key"
+else
+	echo "FAIL: a whole run: $(tail -2 "$work/full.log")"
 	failures=$((failures + 1))
 fi
 
